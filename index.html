@@ -1,0 +1,340 @@
+<!-- 
+
+Welcome to GDB Online.
+GDB online is an online compiler and debugger tool for C, C++, Python, Java, PHP, Ruby, Perl,
+C#, OCaml, VB, Swift, Pascal, Fortran, Haskell, Objective-C, Assembly, HTML, CSS, JS, SQLite, Prolog.
+Code, Compile, Run and Debug online from anywhere in world.
+
+-->
+
+<html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Declaração — ODARA</title>
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --panel:#0f1720;
+      --accent:#c08d2e; /* dourado */
+      --text:#e9e6e0;
+      --muted:#9aa3a6;
+      --glass: rgba(255,255,255,0.03);
+      font-family: "Libre Baskerville", Georgia, serif;
+    }
+    html,body{height:100%;margin:0;background:
+      radial-gradient(ellipse at top left, rgba(10,20,18,0.6), transparent 20%),
+      linear-gradient(180deg,#071218 0%, #08100f 60%);
+      color:var(--text);
+    }
+    .container{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px;
+      box-sizing:border-box;
+    }
+
+    /* Card principal */
+    .card{
+      width:100%;
+      max-width:980px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.25));
+      border-radius:16px;
+      padding:28px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.02);
+      display:flex;
+      gap:28px;
+      align-items:stretch;
+      border:1px solid rgba(255,255,255,0.02);
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* Photo */
+    .photo {
+      width:36%;
+      min-width:220px;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+      border:1px solid rgba(200,200,200,0.03);
+      position:relative;
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), transparent);
+    }
+    .photo img{
+      display:block;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transform:scale(1.02);
+      transition:transform .9s ease;
+    }
+    .photo:hover img{ transform:scale(1.06); }
+
+    /* Conteúdo da declaração */
+    .content{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      padding:6px 2px;
+    }
+    .header{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .logo-badge{
+      width:66px;
+      height:66px;
+      border-radius:10px;
+      background:linear-gradient(135deg, rgba(192,141,46,0.12), rgba(192,141,46,0.02));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:var(--accent);
+      font-size:22px;
+      border:1px solid rgba(192,141,46,0.12);
+      box-shadow: 0 6px 20px rgba(192,141,46,0.03);
+    }
+    .title{
+      font-size:20px;
+      letter-spacing:1px;
+      color:var(--text);
+      margin:0;
+    }
+    .subtitle{
+      font-size:13px;
+      color:var(--muted);
+      margin-top:4px;
+    }
+
+    .declaration {
+      margin-top:18px;
+      background:var(--glass);
+      border-radius:10px;
+      padding:18px;
+      line-height:1.6;
+      color:var(--text);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.01);
+      min-height:160px;
+      display:flex;
+      align-items:center;
+      font-size:16px;
+    }
+
+    /* Efeito de digitação (texto) */
+    .typed {
+      white-space:pre-wrap;
+      font-family:inherit;
+      font-size:16px;
+    }
+
+    /* Rodapé com controles de música */
+    .controls{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-top:18px;
+    }
+    .controls-left{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .btn{
+      padding:8px 12px;
+      background:rgba(255,255,255,0.02);
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,0.03);
+      color:var(--text);
+      cursor:pointer;
+      transition:transform .15s ease, background .15s;
+    }
+    .btn:active{ transform:translateY(1px) }
+    .btn.playing{ box-shadow:0 6px 24px rgba(192,141,46,0.12); border-color: rgba(192,141,46,0.2); }
+
+    .volume{
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    input[type="range"]{
+      -webkit-appearance:none;
+      width:160px;
+      height:6px;
+      background: rgba(255,255,255,0.03);
+      border-radius:6px;
+      outline:none;
+    }
+    input[type="range"]::-webkit-slider-thumb{
+      -webkit-appearance:none;
+      width:14px;height:14px;border-radius:50%;
+      background:var(--accent);
+      box-shadow:0 3px 10px rgba(192,141,46,0.25);
+    }
+
+    .credits{
+      text-align:right;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    /* Responsivo */
+    @media (max-width:720px){
+      .card{ flex-direction:column; padding:18px; gap:16px; }
+      .photo{ width:100%; min-width:0; height:220px; }
+      .controls{ flex-direction:column; align-items:stretch; gap:8px; }
+      input[type="range"]{ width:100%; }
+      .credits { text-align:left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card" role="region" aria-label="Declaração ODARA">
+      <div class="photo" aria-hidden="true">
+        <!-- Substitua 'foto.jpg' pelo caminho da sua imagem -->
+        <img src="foto.jpg" alt="Imagem da declaração (substitua o arquivo foto.jpg)" />
+      </div>
+
+      <div class="content">
+        <div>
+          <div class="header">
+            <div class="logo-badge">OD</div>
+            <div>
+              <h1 class="title">Declaração Pessoal</h1>
+              <div class="subtitle">Documento digital assinado — ODARA</div>
+            </div>
+          </div>
+
+          <div class="declaration" id="declaration">
+            <!-- Texto que aparecerá com efeito de digitação -->
+            <div class="typed" id="typedText">
+              <!-- Texto inicial vazio; será preenchido via JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="controls" aria-hidden="false">
+          <div class="controls-left">
+            <button class="btn" id="playBtn" aria-pressed="false">▶ Reproduzir</button>
+            <div class="volume">
+              <label for="vol" style="font-size:13px;color:var(--muted)">Volume</label>
+              <input id="vol" type="range" min="0" max="1" step="0.01" value="0.6" />
+            </div>
+          </div>
+
+          <div class="credits">
+            <div id="statusText">Música: não reproduzida</div>
+            <div style="margin-top:6px">© ODARA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Elemento de audio (substitua 'musica.mp3' pelo seu arquivo) -->
+  <audio id="bgMusic" src="musica.mp3" loop preload="auto"></audio>
+
+  <script>
+    // =========================
+    // Se você quiser ir lá em casa, eu posso te dar uma comida.
+    // =========================
+    const fullText = (
+`Teus olhos brilha mais que teu butão, mais lindo que isso só vendo você subindo no poste agarradinho no sol do meio dia. 
+Com esse lindo verso, deixo uma mensagem de reflexão "Se você quiser ir lá em casa, eu posso te dar uma comida."— ODARA.`
+    );
+
+    // Efeito de digitação
+    const typedEl = document.getElementById('typedText');
+    const playBtn = document.getElementById('playBtn');
+    const audio = document.getElementById('bgMusic');
+    const vol = document.getElementById('vol');
+    const statusText = document.getElementById('statusText');
+
+    let i = 0;
+    let typingSpeed = 28; // ms por caractere
+    let typingTimer = null;
+
+    function startTyping(){
+      typedEl.textContent = ""; // limpa
+      i = 0;
+      // animação: fade-in suave do bloco
+      document.getElementById('declaration').animate(
+        [{opacity:0, transform:'translateY(6px)'}, {opacity:1, transform:'translateY(0)'}],
+        {duration:700, easing:'cubic-bezier(.2,.9,.2,1)'}
+      );
+      typeLoop();
+    }
+
+    function typeLoop(){
+      if(i < fullText.length){
+        typedEl.textContent += fullText[i];
+        i++;
+        typingTimer = setTimeout(typeLoop, typingSpeed);
+      } else {
+        // finalizado — opcional: piscar cursor ou efeito
+        typedEl.textContent = typedEl.textContent + "";
+      }
+    }
+
+    // Play / Pause música com sincronia (inicia tipagem quando usuário aperta play)
+    playBtn.addEventListener('click', async () => {
+      if(audio.paused){
+        try{
+          await audio.play();
+        }catch(e){
+          // se autoplay for bloqueado, ainda podemos mostrar erro e habilitar controle
+          console.warn("Falha ao reproduzir automaticamente:", e);
+        }
+        playBtn.classList.add('playing');
+        playBtn.textContent = "⏸ Pausar";
+        playBtn.setAttribute('aria-pressed','true');
+        statusText.textContent = "Música: reproduzindo";
+        // começar efeito de digitação apenas na primeira reprodução
+        if(i === 0 || typedEl.textContent.length === 0){
+          startTyping();
+        }
+      } else {
+        audio.pause();
+        playBtn.classList.remove('playing');
+        playBtn.textContent = "▶ Reproduzir";
+        playBtn.setAttribute('aria-pressed','false');
+        statusText.textContent = "Música: pausada";
+      }
+    });
+
+    // volume
+    vol.addEventListener('input', () => {
+      audio.volume = parseFloat(vol.value);
+    });
+    // definindo volume inicial
+    audio.volume = parseFloat(vol.value);
+
+    // tecla espaço para play/pause (se não focado em input)
+    window.addEventListener('keydown', (e)=>{
+      if(e.code === 'Space' && document.activeElement.tagName !== 'INPUT'){
+        e.preventDefault();
+        playBtn.click();
+      }
+    });
+
+    // Se quiser que a música comece automaticamente em navegadores permissivos:
+    // audio.play().catch(()=>{ /* bloqueio de autoplay */ });
+
+    // Acessibilidade: se o usuário preferir reduzir movimento
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(mediaQuery.matches){
+      typingSpeed = 1; // exibir o texto quase instantaneamente
+    }
+
+    // Dica: substitua os arquivos "foto.jpg" e "musica.mp3" pelos seus.
+  </script>
+</body>
+</html>
